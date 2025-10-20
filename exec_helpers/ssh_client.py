@@ -43,16 +43,6 @@ class SSHClient(SSHClientBase):
         """Escape space character in the path."""
         return path.replace(' ', '\ ')
 
-    def mkdir(self, path):  # type: (str) -> None
-        """run 'mkdir -p path' on remote.
-
-        :type path: str
-        """
-        if self.exists(path):
-            return
-        # noinspection PyTypeChecker
-        self.execute("mkdir -p {}\n".format(self._path_esc(path)))
-
     def rm_rf(self, path):  # type: (str) -> None
         """run 'rm -rf path' on remote.
 
