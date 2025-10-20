@@ -331,9 +331,6 @@ class ExecHelper(object):
 
         .. versionchanged:: 1.2.0 default timeout 1 hour
         """
-        ret = self.check_call(
-            command, verbose, timeout=timeout,
-            error_info=error_info, raise_on_err=raise_on_err, **kwargs)
         if ret['stderr']:
             message = (
                 _log_templates.CMD_UNEXPECTED_STDERR.format(
