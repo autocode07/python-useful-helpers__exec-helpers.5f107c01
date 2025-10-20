@@ -174,11 +174,7 @@ class _MemorizedSSH(type):
 
     @classmethod
     def clear_cache(mcs):  # type: () -> None
-        """Clear cached connections for initialize new instance on next call.
-
-        getrefcount is used to check for usage.
-        """
-        n_count = 3 if six.PY3 else 4
+        mcs.__cache = {}
         # PY3: cache, ssh, temporary
         # PY4: cache, values mapping, ssh, temporary
         for ssh in mcs.__cache.values():
@@ -188,7 +184,11 @@ class _MemorizedSSH(type):
             ):  # pragma: no cover
                 logger.debug('Closing {} as unused'.format(ssh))
                 ssh.close()
-        mcs.__cache = {}
+        """Clear cached connections for initialize new instance on next call.
+
+        getrefcount is used to check for usage.
+        """
+        n_count = 3 if six.PY3 else 4
 
     @classmethod
     def close_connections(
