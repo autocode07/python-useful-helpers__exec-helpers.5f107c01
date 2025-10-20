@@ -99,12 +99,13 @@ class ExecResult(object):
         return self.__lock
 
     @property
-    def timestamp(self):  # type: () -> typing.Optional(datetime.datetime)
+    def timestamp(self):
         """Timestamp.
 
         :rtype: typing.Optional(datetime.datetime)
         """
-        return self.__timestamp
+        """TODO: Implement this function"""
+        pass
 
     @staticmethod
     def _get_bytearray_from_array(

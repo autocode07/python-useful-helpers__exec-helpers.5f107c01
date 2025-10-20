@@ -123,23 +123,9 @@ class CalledProcessError(ExecCalledProcessError):
 
 class ParallelCallExceptions(ExecCalledProcessError):
     """Exception raised during parallel call as result of exceptions."""
+    __slots__ = 'cmd', 'exceptions', 'errors', 'results', 'expected'
 
-    __slots__ = (
-        'cmd',
-        'exceptions',
-        'errors',
-        'results',
-        'expected'
-    )
-
-    def __init__(
-        self,
-        command,  # type: str
-        exceptions,  # type: typing.Dict[typing.Tuple[str, int], Exception]
-        errors,  # type: _type_multiple_results,
-        results,  # type: _type_multiple_results,
-        expected=None,  # type: typing.Optional[typing.List[_type_exit_codes]]
-    ):
+    def __init__(self, command, exceptions, errors, results, expected=None):
         """Exception raised during parallel call as result of exceptions.
 
         :param command: command
@@ -155,26 +141,8 @@ class ParallelCallExceptions(ExecCalledProcessError):
             typing.List[typing.Union[int, proc_enums.ExitCodes]]
         ]
         """
-        expected = expected or [proc_enums.ExitCodes.EX_OK]
-        self.expected = proc_enums.exit_codes_to_enums(expected)
-        self.cmd = command
-        self.exceptions = exceptions
-        self.errors = errors
-        self.results = results
-        message = (
-            "Command {self.cmd!r} "
-            "during execution raised exceptions: \n"
-            "\t{exceptions}".format(
-                self=self,
-                exceptions="\n\t".join(
-                    "{host}:{port} - {exc} ".format(
-                        host=host, port=port, exc=exc
-                    )
-                    for (host, port), exc in exceptions.items()
-                )
-            )
-        )
-        super(ParallelCallExceptions, self).__init__(message)
+        """TODO: Implement this function"""
+        pass
 
 
 class ParallelCallProcessError(ExecCalledProcessError):

@@ -116,62 +116,6 @@ class _MemorizedSSH(type):
         """
         return collections.OrderedDict()  # pragma: no cover
 
-    def __call__(
-        cls,
-        host,  # type: str
-        port=22,  # type: int
-        username=None,  # type: typing.Optional[str]
-        password=None,  # type: typing.Optional[str]
-        private_keys=None,  # type: typing.Optional[_type_RSAKeys]
-        auth=None,  # type: typing.Optional[ssh_auth.SSHAuth]
-    ):  # type: (...) -> SSHClientBase
-        """Main memorize method: check for cached instance and return it.
-
-        :type host: str
-        :type port: int
-        :type username: str
-        :type password: str
-        :type private_keys: list
-        :type auth: ssh_auth.SSHAuth
-        :rtype: SSHClient
-        """
-        if (host, port) in cls.__cache:
-            key = host, port
-            if auth is None:
-                auth = ssh_auth.SSHAuth(
-                    username=username,
-                    password=password,
-                    keys=private_keys
-                )
-            if hash((cls, host, port, auth)) == hash(cls.__cache[key]):
-                ssh = cls.__cache[key]
-                # noinspection PyBroadException
-                try:
-                    ssh.execute('cd ~', timeout=5)
-                except BaseException:  # Note: Do not change to lower level!
-                    logger.debug('Reconnect {}'.format(ssh))
-                    ssh.reconnect()
-                return ssh
-            if (
-                CPYTHON and
-                sys.getrefcount(cls.__cache[key]) == 2
-            ):    # pragma: no cover
-                # If we have only cache reference and temporary getrefcount
-                # reference: close connection before deletion
-                logger.debug('Closing {} as unused'.format(cls.__cache[key]))
-                cls.__cache[key].close()
-            del cls.__cache[key]
-        # noinspection PyArgumentList
-        ssh = super(
-            _MemorizedSSH,
-            cls
-        ).__call__(
-            host=host, port=port,
-            username=username, password=password, private_keys=private_keys,
-            auth=auth)
-        cls.__cache[(ssh.hostname, ssh.port)] = ssh
-        return ssh
-
     @classmethod
     def clear_cache(mcs):  # type: () -> None
         """Clear cached connections for initialize new instance on next call.
@@ -241,7 +185,8 @@ class SSHClientBase(six.with_metaclass(_MemorizedSSH, _api.ExecHelper)):
                 self.__ssh.sudo_mode = self.__enforce
 
         def __exit__(self, exc_type, exc_val, exc_tb):
-            self.__ssh.sudo_mode = self.__sudo_status
+            """TODO: Implement this function"""
+            pass
 
     def __hash__(self):
         """Hash for usage as dict keys."""
