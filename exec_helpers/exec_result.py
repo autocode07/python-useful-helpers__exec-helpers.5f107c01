@@ -277,15 +277,13 @@ class ExecResult(object):
             return self.__stdout_str
 
     @property
-    def stderr_str(self):  # type: () -> str
+    def stderr_str(self):
         """Stderr output as string.
 
         :rtype: str
         """
-        with self.lock:
-            if self.__stderr_str is None:
-                self.__stderr_str = self._get_str_from_bin(self.stderr_bin)
-            return self.__stderr_str
+        """TODO: Implement this function"""
+        pass
 
     @property
     def stdout_brief(self):  # type: () -> str
