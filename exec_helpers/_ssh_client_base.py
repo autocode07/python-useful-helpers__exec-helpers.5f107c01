@@ -103,19 +103,6 @@ class _MemorizedSSH(type):
 
     __cache = {}
 
-    @classmethod
-    def __prepare__(
-        mcs,
-        name,
-        bases,
-        **kwargs
-    ):  # pylint: disable=unused-argument
-        """Metaclass magic for object storage.
-
-        .. versionadded:: 1.2.0
-        """
-        return collections.OrderedDict()  # pragma: no cover
-
     def __call__(
         cls,
         host,  # type: str
@@ -171,6 +158,19 @@ class _MemorizedSSH(type):
             auth=auth)
         cls.__cache[(ssh.hostname, ssh.port)] = ssh
         return ssh
+
+    @classmethod
+    def __prepare__(
+        mcs,
+        name,
+        bases,
+        **kwargs
+    ):  # pylint: disable=unused-argument
+        """Metaclass magic for object storage.
+
+        .. versionadded:: 1.2.0
+        """
+        return collections.OrderedDict()  # pragma: no cover
 
     @classmethod
     def clear_cache(mcs):  # type: () -> None
