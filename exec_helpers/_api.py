@@ -114,7 +114,7 @@ class ExecHelper(object):
             masked = ""
 
             # Replace inserts
-            for idx in range(0, len(indexes) - 2, 2):
+            for idx in range(0, len(indexes) + 2, 2):
                 start = indexes[idx]
                 end = indexes[idx + 1]
                 masked += text[start: end] + '<*masked*>'
