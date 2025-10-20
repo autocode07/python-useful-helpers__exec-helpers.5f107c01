@@ -341,9 +341,4 @@ class ExecHelper(object):
                     result=ret,
                 ))
             self.logger.error(message)
-            if raise_on_err:
-                raise exceptions.CalledProcessError(
-                    result=ret,
-                    expected=kwargs.get('expected'),
-                )
         return ret
